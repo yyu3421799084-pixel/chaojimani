@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>霓虹游戏 - NEON GAMES</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 登录页面 -->
+    <div id="loginPage" class="page active">
+        <div class="neon-container">
+            <h1 class="neon-title">霓虹游戏</h1>
+            <h2 class="neon-subtitle">NEON GAMES</h2>
+            
+            <div class="form-container">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="login">登录</button>
+                    <button class="tab-btn" data-tab="register">注册</button>
+                </div>
+
+                <!-- 登录表单 -->
+                <form id="loginForm" class="auth-form active">
+                    <div class="form-group">
+                        <label for="loginName">姓名</label>
+                        <input type="text" id="loginName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">密码</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="neon-btn">进入游戏</button>
+                    <p class="error-msg" id="loginError"></p>
+                </form>
+
+                <!-- 注册表单 -->
+                <form id="registerForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="registerName">姓名</label>
+                        <input type="text" id="registerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerAge">年龄</label>
+                        <input type="number" id="registerAge" min="1" max="150" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">密码</label>
+                        <input type="password" id="registerPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">确认密码</label>
+                        <input type="password" id="confirmPassword" required>
+                    </div>
+                    <button type="submit" class="neon-btn">创建账户</button>
+                    <p class="error-msg" id="registerError"></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 加载页面 -->
+    <div id="loadingPage" class="page">
+        <div class="loading-container">
+            <h1 class="loading-title">LOADING</h1>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+            <p class="loading-text">正在初始化游戏系统...</p>
+            <div class="loading-grid">
+                <div class="loading-cell"></div>
+                <div class="loading-cell"></div>
+                <div class="loading-cell"></div>
+                <div class="loading-cell"></div>
+                <div class="loading-cell"></div>
+                <div class="loading-cell"></div>
+                <div class="loading-cell"></div>
+                <div class="loading-cell"></div>
+                <div class="loading-cell"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 关卡选择页面 -->
+    <div id="levelSelectPage" class="page">
+        <div class="level-container">
+            <h1 class="page-title">选择游戏</h1>
+            <p class="welcome-text">欢迎, <span id="playerName"></span>!</p>
+            
+            <div class="game-mode-selector">
+                <button class="mode-btn active" data-mode="minesweeper">扫雷模式</button>
+                <button class="mode-btn" data-mode="sudoku">数独模式</button>
+            </div>
+            
+            <!-- 扫雷关卡 -->
+            <div class="levels-grid" id="minesweeperLevels">
+                <div class="level-card" data-level="1" data-game="minesweeper">
+                    <div class="level-number">01</div>
+                    <h3>新手训练</h3>
+                    <p>8×8 网格</p>
+                    <p>10 个地雷</p>
+                    <span class="difficulty easy">简单</span>
+                </div>
+                
+                <div class="level-card" data-level="2" data-game="minesweeper">
+                    <div class="level-number">02</div>
+                    <h3>进阶挑战</h3>
+                    <p>12×12 网格</p>
+                    <p>20 个地雷</p>
+                    <span class="difficulty medium">中等</span>
+                </div>
+                
+                <div class="level-card" data-level="3" data-game="minesweeper">
+                    <div class="level-number">03</div>
+                    <h3>专家模式</h3>
+                    <p>16×16 网格</p>
+                    <p>40 个地雷</p>
+                    <span class="difficulty hard">困难</span>
+                </div>
+                
+                <div class="level-card" data-level="4" data-game="minesweeper">
+                    <div class="level-number">04</div>
+                    <h3>地狱难度</h3>
+                    <p>20×20 网格</p>
+                    <p>80 个地雷</p>
+                    <span class="difficulty expert">极难</span>
+                </div>
+            </div>
+            
+            <!-- 数独关卡 -->
+            <div class="levels-grid" id="sudokuLevels" style="display: none;">
+                <div class="level-card" data-level="1" data-game="sudoku">
+                    <div class="level-number">01</div>
+                    <h3>新手训练</h3>
+                    <p>4×4 数独</p>
+                    <p>简单填空</p>
+                    <span class="difficulty easy">简单</span>
+                </div>
+                
+                <div class="level-card" data-level="2" data-game="sudoku">
+                    <div class="level-number">02</div>
+                    <h3>标准模式</h3>
+                    <p>6×6 数独</p>
+                    <p>中等填空</p>
+                    <span class="difficulty medium">中等</span>
+                </div>
+                
+                <div class="level-card" data-level="3" data-game="sudoku">
+                    <div class="level-number">03</div>
+                    <h3>经典数独</h3>
+                    <p>9×9 数独</p>
+                    <p>标准难度</p>
+                    <span class="difficulty hard">困难</span>
+                </div>
+                
+                <div class="level-card" data-level="4" data-game="sudoku">
+                    <div class="level-number">04</div>
+                    <h3>地狱难度</h3>
+                    <p>9×9 数独</p>
+                    <p>极少提示</p>
+                    <span class="difficulty expert">极难</span>
+                </div>
+            </div>
+            
+            <button class="neon-btn logout-btn" id="logoutBtn">退出登录</button>
+        </div>
+    </div>
+
+    <!-- 游戏页面 -->
+    <div id="gamePage" class="page">
+        <div class="game-container">
+            <div class="game-header">
+                <div class="game-info">
+                    <div class="info-item">
+                        <span class="info-label">游戏</span>
+                        <span class="info-value" id="gameMode">扫雷</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">关卡</span>
+                        <span class="info-value" id="currentLevel">1</span>
+                    </div>
+                    <div class="info-item" id="mineCountItem">
+                        <span class="info-label">剩余地雷</span>
+                        <span class="info-value neon-red" id="mineCount">10</span>
+                    </div>
+                    <div class="info-item" id="errorCountItem" style="display: none;">
+                        <span class="info-label">错误</span>
+                        <span class="info-value neon-red" id="errorCount">0</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">时间</span>
+                        <span class="info-value neon-blue" id="timeCount">0</span>
+                    </div>
+                </div>
+                <button class="pause-btn" id="pauseBtn">⏸ 暂停</button>
+            </div>
+            
+            <div id="gameBoard" class="game-board"></div>
+            <div id="sudokuBoard" class="sudoku-board" style="display: none;"></div>
+        </div>
+    </div>
+
+    <!-- 暂停弹窗 -->
+    <div id="pauseModal" class="modal">
+        <div class="modal-content">
+            <h2 class="modal-title">游戏暂停</h2>
+            <div class="modal-buttons">
+                <button class="modal-btn" id="resumeBtn">继续游戏</button>
+                <button class="modal-btn" id="restartBtn">重新开始</button>
+                <button class="modal-btn" id="backToLevelsBtn">返回主页</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 失败弹窗 -->
+    <div id="gameOverModal" class="modal">
+        <div class="modal-content lose">
+            <h2 class="modal-title">游戏失败</h2>
+            <p class="modal-message">地雷爆炸了!</p>
+            <div class="modal-stats">
+                <p>用时: <span id="failTime"></span> 秒</p>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn" id="retryBtn">再来一次</button>
+                <button class="modal-btn" id="backToLevelsBtn2">返回主页</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 胜利弹窗 -->
+    <div id="winModal" class="modal">
+        <div class="modal-content win">
+            <h2 class="modal-title">恭喜过关!</h2>
+            <p class="modal-message">你成功扫除了所有地雷!</p>
+            <div class="modal-stats">
+                <p>用时: <span id="winTime"></span> 秒</p>
+                <p>关卡: <span id="winLevel"></span></p>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn" id="nextLevelBtn">下一关</button>
+                <button class="modal-btn" id="backToLevelsBtn3">返回主页</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
